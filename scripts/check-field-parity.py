@@ -103,6 +103,18 @@ AS_ARGUMENTS = {
 #: CONSOLE_PLANE_ONLY — these responses really are sent to a workspace key, and filing them
 #: there would record a false reason for the omission.
 PLANNED = {
+    # Automation figures and result verdicts (platform doc 92, 2026-10-15). TypeScript SDK and
+    # MCP first; bound in the other three with the endpoints in operations.yaml `planned:`.
+    "AutomationReport": "GET /v1/stats/automation — the share of people-work agents took on",
+    "AutomationQuery": "the window and agent filter on GET /v1/stats/automation",
+    "AutomationTotals": "nested in AutomationReport — the counts behind every row",
+    "AutomationSkillRow": "nested in AutomationReport — one skill, with its person baseline",
+    "AutomationTeamRow": "nested in AutomationReport — one team, or the shared agents",
+    "AutomationAgentRow": "nested in AutomationReport — one agent",
+    "AgentTimingSummary": "nested in AutomationReport — agent time from given to accepted",
+    "AgentGoalRow": "nested in AutomationReport — one goal an agent worked on",
+    "TaskVerdict": "GET/PUT /v1/tasks/{id}/verdict — the answer on a finished result",
+    "SetTaskVerdictInput": "PUT /v1/tasks/{id}/verdict — accept or send back",
     # Agent runs (platform doc 86, 2026-10-10). The TypeScript SDK and the MCP run tools carry
     # them first; bound in Python, Java and PHP once the ledger shape has settled with the
     # canvas and save-as-workflow plans that read it.

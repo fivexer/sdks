@@ -1273,6 +1273,14 @@ planned:
     # yet. They bind with the rest of the rostering surface.
     - { method: POST, path: "/v1/portal/roster/cover" }
     - { method: GET, path: "/v1/portal/roster/cover/offers" }
+    # Automation figures and result verdicts (platform doc 92, 2026-10-15). Bound
+    # in the reference TS SDK (history.automation, tasks.verdict/setVerdict/
+    # clearVerdict) and the MCP (get_automation, review_result); the other three
+    # follow once the report's shape has met real workspaces.
+    - { method: GET, path: "/v1/stats/automation" }
+    - { method: GET, path: "/v1/tasks/{id}/verdict" }
+    - { method: PUT, path: "/v1/tasks/{id}/verdict" }
+    - { method: DELETE, path: "/v1/tasks/{id}/verdict" }
     - { method: POST, path: "/v1/portal/roster/cover/offers/{id}/accept" }
     - { method: POST, path: "/v1/portal/roster/cover/offers/{id}/decline" }
     - { method: GET, path: "/v1/portal/roster/cover/returns" }
@@ -1329,6 +1337,7 @@ planned:
     - { method: GET, path: "/v1/portal/me/time-entries/attest" }
     - { method: POST, path: "/v1/portal/me/time-entries/attest" }
     - { method: GET, path: "/v1/portal/me/time/log" }
+    - { method: GET, path: "/v1/portal/me/time/day" }
     - { method: GET, path: "/v1/portal/me/timer" }
     - { method: POST, path: "/v1/portal/me/timer/start" }
     - { method: POST, path: "/v1/portal/me/timer/stop" }
@@ -1348,6 +1357,7 @@ planned:
     - { method: GET, path: "/v1/team/time/payroll/analysis" }
     - { method: GET, path: "/v1/team/time/payroll/export" }
     - { method: GET, path: "/v1/workers/{id}/task-time" }
+    - { method: GET, path: "/v1/workers/{id}/time/day" }
     - { method: PATCH, path: "/v1/workers/{id}/time-entries/{entryId}/metadata" }
     # Roles — what an hour is paid as. A manager stating or changing the role of a
     # worker's shift, and the worker portal's own picker. Bound with the rest of the

@@ -25,6 +25,8 @@ final class PublicWorkerIdentity
         public readonly ?string $revokedAt,
         /** Their profile photo, origin-relative; null when they have none. */
         public readonly ?string $photoUrl = null,
+        /** 'human' | 'agent'; null from servers older than the field. */
+        public readonly ?string $executorKind = null,
     ) {
     }
 
@@ -45,6 +47,7 @@ final class PublicWorkerIdentity
             createdAt: (string) ($data['createdAt'] ?? ''),
             revokedAt: isset($data['revokedAt']) ? (string) $data['revokedAt'] : null,
             photoUrl: isset($data['photoUrl']) ? (string) $data['photoUrl'] : null,
+            executorKind: isset($data['executorKind']) ? (string) $data['executorKind'] : null,
         );
     }
 }

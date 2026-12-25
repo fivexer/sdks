@@ -17,6 +17,7 @@ public class PublicWorkerIdentity {
     private String createdAt;
     private String revokedAt;
     private String photoUrl;
+    private String executorKind;
 
     public String getId() { return id; }
     public String getWorkerId() { return workerId; }
@@ -30,4 +31,7 @@ public class PublicWorkerIdentity {
 
     /** Their profile photo, origin-relative; null when they have none. */
     public String getPhotoUrl() { return photoUrl; }
+
+    /** {@code "human"} or {@code "agent"}; null from servers older than the field. */
+    public String getExecutorKind() { return executorKind; }
 }

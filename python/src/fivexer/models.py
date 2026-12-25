@@ -4298,6 +4298,8 @@ class PublicWorkerIdentity:
     revoked_at: str | None = None
     #: Their profile photo, origin-relative; None when they have none.
     photo_url: str | None = None
+    #: 'human' | 'agent'. An agent is left out of rota planning. None from older servers.
+    executor_kind: str | None = None
 
     @classmethod
     def from_json(cls, data: Mapping[str, Any]) -> PublicWorkerIdentity:
@@ -4312,6 +4314,7 @@ class PublicWorkerIdentity:
             created_at=data.get("createdAt", ""),
             revoked_at=data.get("revokedAt"),
             photo_url=data.get("photoUrl"),
+            executor_kind=data.get("executorKind"),
         )
 
 
@@ -4380,9 +4383,19 @@ class UpdateWorkerIdentity:
     email: str | None = None
     pin: str | None = None
     status: str | None = None  # 'active' | 'revoked'
+    #: 'human' | 'agent' — allowed without the worker portal.
+    executor_kind: str | None = None
 
     def to_json(self) -> dict[str, Any]:
-        payload = compact({"label": self.label, "pin": self.pin, "status": self.status, "email": self.email})
+        payload = compact(
+            {
+                "label": self.label,
+                "pin": self.pin,
+                "status": self.status,
+                "email": self.email,
+                "executorKind": self.executor_kind,
+            }
+        )
         if self.email is CLEAR:
             payload["email"] = None
         return payload

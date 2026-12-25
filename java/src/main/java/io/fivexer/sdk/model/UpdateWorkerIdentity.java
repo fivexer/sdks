@@ -17,6 +17,7 @@ public class UpdateWorkerIdentity {
     private String email;
     private String pin;
     private String status;
+    private String executorKind;
     private boolean clearEmail;
 
     public UpdateWorkerIdentity() {}
@@ -25,6 +26,7 @@ public class UpdateWorkerIdentity {
     public String getEmail() { return email; }
     public String getPin() { return pin; }
     public String getStatus() { return status; }
+    public String getExecutorKind() { return executorKind; }
 
     /** True when {@link #clearEmail()} was called, meaning the body carries an explicit null. */
     public boolean isClearingEmail() { return clearEmail; }
@@ -32,6 +34,9 @@ public class UpdateWorkerIdentity {
     public UpdateWorkerIdentity label(String label) { this.label = label; return this; }
     public UpdateWorkerIdentity pin(String pin) { this.pin = pin; return this; }
     public UpdateWorkerIdentity status(String status) { this.status = status; return this; }
+
+    /** {@code "human"} or {@code "agent"}; an agent is left out of rota planning. Allowed without the portal. */
+    public UpdateWorkerIdentity executorKind(String executorKind) { this.executorKind = executorKind; return this; }
 
     /** Set a new address. Passing null here is a no-op; use {@link #clearEmail()} to erase. */
     public UpdateWorkerIdentity email(String email) {
@@ -58,6 +63,9 @@ public class UpdateWorkerIdentity {
         }
         if (status != null) {
             o.addProperty("status", status);
+        }
+        if (executorKind != null) {
+            o.addProperty("executorKind", executorKind);
         }
         if (email != null) {
             o.addProperty("email", email);

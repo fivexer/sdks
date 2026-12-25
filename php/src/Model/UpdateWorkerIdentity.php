@@ -23,6 +23,8 @@ final class UpdateWorkerIdentity
         private ?string $pin = null,
         /** 'active' | 'revoked' */
         private ?string $status = null,
+        /** 'human' | 'agent' — allowed without the worker portal. */
+        private ?string $executorKind = null,
     ) {
     }
 
@@ -41,6 +43,13 @@ final class UpdateWorkerIdentity
     public function status(string $status): self
     {
         $this->status = $status;
+        return $this;
+    }
+
+    /** Mark them a person (`human`) or an AI agent (`agent`); an agent is left out of rota planning. */
+    public function executorKind(string $executorKind): self
+    {
+        $this->executorKind = $executorKind;
         return $this;
     }
 
@@ -76,6 +85,9 @@ final class UpdateWorkerIdentity
         }
         if ($this->status !== null) {
             $payload['status'] = $this->status;
+        }
+        if ($this->executorKind !== null) {
+            $payload['executorKind'] = $this->executorKind;
         }
         if ($this->email !== null) {
             $payload['email'] = $this->email;
