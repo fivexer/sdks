@@ -14,6 +14,9 @@ Targets `/v1` as of 2026-10-09. In Python, Java and PHP, matching the reference 
   result — `done`, `status`, `workerId`, `result`, `terminalAt`. Pass a wait (≤ 25000 ms) to
   long-poll until the task finishes. The call's read timeout is raised to cover the wait when the
   client's own is shorter (OkHttp defaults to 10 s), so a long-poll is never cut off client-side.
+- **Worker names**: `name` on creating or updating a worker (an empty string clears it) and on
+  `WorkerDetail`; `WorkerList.names` maps worker id to name. Optional everywhere: a worker without
+  one is still known by its id.
 - **Result contracts**: `CreateTask.resultContract` (`ResultContract`: a JSON Schema and/or plain
   acceptance criteria), read back on `TaskContext` and the worker portal's `WorkerTaskDetail`.
   A completion whose result misses the schema is refused with a 422 `result_invalid`, unless it

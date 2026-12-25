@@ -1340,11 +1340,15 @@ class UpsertWorker:
     # the worker setting it themselves can never disagree about what a legal value is.
     # Omit to leave it untouched; pass CLEAR to erase it.
     locale: str | None = None
+    # What people call them, shown until they have a portal login with its own label.
+    # Omit to leave it untouched; "" clears it.
+    name: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         payload = compact(
             {
                 "id": self.id,
+                "name": self.name,
                 "tags": self.tags,
                 "routingWeights": self.routing_weights,
                 "skills": None if self.skills is None else [s.to_json() for s in self.skills],
@@ -1377,10 +1381,13 @@ class PatchWorker:
     max_backlog_size: int | None = None
     #: The worker's language. Omit to leave it untouched; pass :data:`CLEAR` to erase it.
     locale: str | None = None
+    #: What people call them. Omit to leave it untouched; ``""`` clears it.
+    name: str | None = None
 
     def to_json(self) -> dict[str, Any]:
         payload = compact(
             {
+                "name": self.name,
                 "tags": self.tags,
                 "routingWeights": self.routing_weights,
                 "skills": None if self.skills is None else [s.to_json() for s in self.skills],
@@ -1442,6 +1449,8 @@ class WorkerDetail:
     #: The worker's language, or ``None`` when they have never chosen one and the workspace
     #: default applies. This is what their push notifications and emails are composed in.
     locale: str | None = None
+    #: The name given on the worker record; ``None`` when nobody gave one.
+    name: str | None = None
 
     @classmethod
     def from_json(cls, data: Mapping[str, Any]) -> WorkerDetail:
@@ -1460,6 +1469,7 @@ class WorkerDetail:
             pending_approval=bool(data.get("pendingApproval", False)),
             queue_depth=int(data.get("queueDepth", 0)),
             locale=data.get("locale"),
+            name=data.get("name"),
         )
 
 
@@ -1496,10 +1506,16 @@ class WorkerQueue:
 class WorkerList:
     workers: list[str]
     count: int
+    #: Worker id to name, holding only the workers somebody named.
+    names: dict[str, str] = field(default_factory=dict)
 
     @classmethod
     def from_json(cls, data: Mapping[str, Any]) -> WorkerList:
-        return cls(workers=list(data.get("workers") or []), count=int(data.get("count", 0)))
+        return cls(
+            workers=list(data.get("workers") or []),
+            count=int(data.get("count", 0)),
+            names=dict(data.get("names") or {}),
+        )
 
 
 # ─────────────────────────────── worker suggestion (dry run) ───────────────────────────────

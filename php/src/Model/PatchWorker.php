@@ -29,11 +29,20 @@ final class PatchWorker
         /** per-worker backlog cap; 0 = receive nothing */
         private ?int $maxBacklogSize = null,
         private ?string $locale = null,
+        /** What people call them; '' clears it */
+        private ?string $name = null,
     ) {
     }
 
     /** Distinguishes "leave the language alone" from "erase it" — both look like null. */
     private bool $clearingLocale = false;
+
+    /** What people call them, shown until they have a portal login with its own label. '' clears it. */
+    public function name(string $name): self
+    {
+        $this->name = $name;
+        return $this;
+    }
 
     /** @param list<string> $tags */
     public function tags(array $tags): self
@@ -110,6 +119,7 @@ final class PatchWorker
     public function toArray(): array
     {
         $payload = Json::compact([
+            'name' => $this->name,
             'tags' => $this->tags,
             'routingWeights' => $this->routingWeights,
             'skills' => Json::each($this->skills),

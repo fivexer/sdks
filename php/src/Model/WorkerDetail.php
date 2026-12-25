@@ -54,6 +54,8 @@ final class WorkerDetail
          * default applies. This is what their push notifications and emails are composed in.
          */
         public readonly ?string $locale = null,
+        /** The name given on the worker record; null when nobody gave one. */
+        public readonly ?string $name = null,
     ) {
     }
 
@@ -80,6 +82,7 @@ final class WorkerDetail
             invitePending: (bool) ($data['invitePending'] ?? false),
             pendingApproval: (bool) ($data['pendingApproval'] ?? false),
             locale: isset($data['locale']) ? (string) $data['locale'] : null,
+            name: isset($data['name']) ? (string) $data['name'] : null,
         );
     }
 }

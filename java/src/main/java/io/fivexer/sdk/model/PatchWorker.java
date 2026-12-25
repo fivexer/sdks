@@ -15,6 +15,7 @@ import java.util.Map;
  * and an explicit null as "clear it".
  */
 public class PatchWorker {
+    private String name;  // what people call them; "" clears it
     private List<String> tags;
     private Map<String, Double> routingWeights;
     private List<WorkerSkillAssignment> skills;
@@ -31,6 +32,7 @@ public class PatchWorker {
 
     public PatchWorker() {}
 
+    public String getName() { return name; }
     public List<String> getTags() { return tags; }
     public Map<String, Double> getRoutingWeights() { return routingWeights; }
     public List<WorkerSkillAssignment> getSkills() { return skills; }
@@ -40,6 +42,8 @@ public class PatchWorker {
     public Double getMaxTravelDistanceKm() { return maxTravelDistanceKm; }
     public Integer getMaxBacklogSize() { return maxBacklogSize; }
 
+    /** What people call them, shown until they have a portal login with its own label. {@code ""} clears it. */
+    public PatchWorker name(String name) { this.name = name; return this; }
     public PatchWorker tags(List<String> tags) { this.tags = tags; return this; }
     public PatchWorker routingWeights(Map<String, Double> routingWeights) { this.routingWeights = routingWeights; return this; }
     public PatchWorker skills(List<WorkerSkillAssignment> skills) { this.skills = skills; return this; }

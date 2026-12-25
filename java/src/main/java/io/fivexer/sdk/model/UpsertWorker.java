@@ -13,6 +13,7 @@ import java.util.Map;
  */
 public class UpsertWorker {
     private String id;
+    private String name;  // what people call them; "" clears it
     private List<String> tags;
     private Map<String, Double> routingWeights;
     private List<WorkerSkillAssignment> skills;
@@ -36,6 +37,7 @@ public class UpsertWorker {
     }
 
     public String getId() { return id; }
+    public String getName() { return name; }
     public List<String> getTags() { return tags; }
     public Map<String, Double> getRoutingWeights() { return routingWeights; }
     public List<WorkerSkillAssignment> getSkills() { return skills; }
@@ -48,6 +50,8 @@ public class UpsertWorker {
     public Boolean getAvailable() { return available; }
 
     public UpsertWorker id(String id) { this.id = id; return this; }
+    /** What people call them, shown until they have a portal login with its own label. {@code ""} clears it. */
+    public UpsertWorker name(String name) { this.name = name; return this; }
     public UpsertWorker tags(List<String> tags) { this.tags = tags; return this; }
     public UpsertWorker routingWeights(Map<String, Double> w) { this.routingWeights = w; return this; }
     public UpsertWorker skills(List<WorkerSkillAssignment> skills) { this.skills = skills; return this; }

@@ -11,6 +11,7 @@ import java.util.Map;
  */
 public class WorkerDetail {
     private String id;
+    private String name;  // null when nobody gave them one
     private List<String> tags;
     private Map<String, Double> routingWeights;
     // Which entries of routingWeights the learning layer owns, and when it last wrote them — the
@@ -34,6 +35,8 @@ public class WorkerDetail {
     private String locale;
 
     public String getId() { return id; }
+    /** The name given on the worker record, or null when nobody gave one. */
+    public String getName() { return name; }
     public List<String> getTags() { return tags; }
     public Map<String, Double> getRoutingWeights() { return routingWeights; }
     public Map<String, Double> getLearnedRoutingWeights() { return learnedRoutingWeights; }

@@ -31,6 +31,8 @@ final class UpsertWorker
         /** Shift state; null leaves a worker's current state untouched */
         private ?bool $available = null,
         private ?string $locale = null,
+        /** What people call them; '' clears it */
+        private ?string $name = null,
     ) {
     }
 
@@ -40,6 +42,13 @@ final class UpsertWorker
     public function id(string $id): self
     {
         $this->id = $id;
+        return $this;
+    }
+
+    /** What people call them, shown until they have a portal login with its own label. '' clears it. */
+    public function name(string $name): self
+    {
+        $this->name = $name;
         return $this;
     }
 
@@ -150,6 +159,7 @@ final class UpsertWorker
     {
         return Json::compact([
             'id' => $this->id,
+            'name' => $this->name,
             'tags' => $this->tags,
             'routingWeights' => $this->routingWeights,
             'skills' => Json::each($this->skills),
