@@ -256,6 +256,7 @@ CONSOLE_PLANE_ONLY = {
     "WorkingTimeRules": "caller-supplied rule set, passed through opaquely — the engine owns its shape",
     "ShiftTemplate": "console shift-template library",
     "CreateShiftTemplateInput": "console write shape for a shift template",
+    "SetShiftWeekInput": "console write shape for how many people a shift needs per day",
     "UpdateShiftTemplateInput": "console write shape for a shift template",
     "Roster": "console rostering; a planned period",
     "RosterDetail": "console rostering; the roster with its expanded grid",
