@@ -13,7 +13,8 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    # setup-python has no Python 3.9 build for Ubuntu 26.04, which ubuntu-latest now points at.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && matrix.python-version == '3.9' && 'ubuntu-24.04' || matrix.os }}
     defaults:
       run:
         # Windows runners default to PowerShell, which cannot parse `if grep ...` — and, worse,
